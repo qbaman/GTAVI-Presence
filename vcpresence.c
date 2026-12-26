@@ -36,6 +36,13 @@ static void VISE_CALL capture(void *user, vise_str_view_t name, vise_str_view_t 
         if (c < 32 || c > 126 || c == '"' || c == '\\' || c == '|' || c == '$') return;
         next.state[i] = c;
     }
+    char lower[129] = {0};
+    for (size_t i=0; i<n; ++i) {
+        char c = next.state[i];
+        lower[i] = c >= 'A' && c <= 'Z' ? c + ('a'-'A') : c;
+    }
+    if (strstr(lower,"wallet") || strstr(lower,"bank") || strstr(lower,"stash") ||
+        strstr(lower,"money") || strstr(lower,"http") || strstr(lower,"@")) return;
     next.seen = GetTickCount64();
     AcquireSRWLockExclusive(&lock);
     latest = next;
