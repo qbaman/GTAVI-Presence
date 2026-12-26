@@ -1,8 +1,10 @@
 # VCPRESENCE
 
-[Download VCPRESENCE 0.2.1 for Windows x64](https://raw.githubusercontent.com/qbaman/GTAVI-Presence/a69f244c028527bd61bab175f8b68ed36b5d797c/VCPRESENCE-0.2.1-win64.zip)
+[Download VCPRESENCE 0.2.1 for Windows x64](https://github.com/qbaman/GTAVI-Presence/releases/tag/v0.2.1)
 
 Discord Rich Presence for GTA VI offline single-player. See who you're playing as, your activity or current mission, an approximate in-game area and elapsed time. No balances appear.
+
+![vcpresence in Discord](docs/preview.png)
 
 **Upgrading from 0.2.0?** Close the game and replace only `bin/scripts/vcpresence.luau` with the copy from the ZIP.
 
