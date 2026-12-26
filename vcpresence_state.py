@@ -1,4 +1,4 @@
-"""vcpresence: reduce VISE snapshots to two Discord lines."""
+"""VCPRESENCE: reduce game snapshots to two Discord lines."""
 import json
 import os
 import re

@@ -1,4 +1,4 @@
-"""Windows Discord IPC for vcpresence. No external dependencies."""
+"""Windows Discord IPC for VCPRESENCE. No external dependencies."""
 import argparse
 import json
 import os
@@ -7,7 +7,7 @@ import time
 import uuid
 from pathlib import Path
 
-from presence import sample
+from vcpresence_state import sample
 
 APP = "1584830952230625523"
 
@@ -118,7 +118,7 @@ class Publisher:
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description="VCPRESENCE")
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--preview", action="store_true", help="Watch locally without contacting Discord")
     args = parser.parse_args()
