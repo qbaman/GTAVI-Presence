@@ -1,38 +1,26 @@
 # VCPRESENCE
 
-A Windows Discord bridge for GTA VI single-player. The first line shows the current character. The second combines the current activity or active mission with an in-game area. Wallet, bank and stash values stay out of the status.
+[Download VCPRESENCE 0.2.0 for Windows x64](https://raw.githubusercontent.com/qbaman/GTAVI-Presence/5d621e583dd88d6b7478a6e8323b464833472639/VCPRESENCE-0.2.0-win64.zip)
 
-| Character | Example status |
-| --- | --- |
-| Playing as Jason | Driving - Vice City |
-| Playing as Lucia | On a mission - Vice City |
-| Playing as Jason | Paused |
+Discord Rich Presence for GTA VI offline single-player. See who you're playing as, your activity or current mission, an approximate in-game area and elapsed time. No balances appear.
 
-## Start with a local preview
+## Install
 
-1. Use Python 3.12 and a compatible local game-state exporter. No pip packages are needed. The bridge reads the [1.3.0 snapshot format](https://github.com/michaelpopi1/GTA-VI-Rich-Presence/tree/d8a27d046817d0ee086226aed7b232cbd3174d13/scripts/discord_rpc.luau) from michaelpopi1 ([GPL-3.0](https://github.com/michaelpopi1/GTA-VI-Rich-Presence/tree/d8a27d046817d0ee086226aed7b232cbd3174d13/LICENSE)). The exporter is a separate dependency. See its [manual installation guide and loader requirements](https://github.com/michaelpopi1/GTA-VI-Rich-Presence/tree/d8a27d046817d0ee086226aed7b232cbd3174d13#readme). Check compatibility first. Game build 1.0.2.1 is targeted and loader 1.0.1+ is recommended. Loader 0.9.10 remains unverified.
-2. Use only one Discord publisher. Leave the other bridge and presence plugins off. Enable character, location, activity, mission and elapsed time in the exporter. Keep money off and the generated file private.
-3. Confirm that the snapshot updates in game. From PowerShell in the project folder, replace the example path with the actual snapshot path.
+Target setup: Windows x64, GTA VI build 1.0.2.1, LarpMoreBetter 0.8.1 with the [0.9.10 loader SDK](THIRD-PARTY-NOTICES.txt) (ABI 1.10), native plugins and Luau scripts enabled. The standard scripts/lib folder must include vise_helpers and vehicle_helpers.
 
-```powershell
-$snapshot = 'C:\Games\Example\bin\scripts\.data\discord_rpc.json'
-python -B vcpresence.py $snapshot --preview
-```
+1. Close the game and disable any other Discord presence plugin or bridge.
+2. Extract the **download ZIP** into the runner's **bin** folder. Merge the folders so you have `bin/plugins/vcpresence.asi` and `bin/scripts/vcpresence.luau`.
+3. Open Discord desktop with activity sharing enabled and launch the game normally. VCPRESENCE starts with the loader.
 
-Check the two lines locally. Press Ctrl+C to stop. To publish, open Discord desktop, enable activity sharing and run the following command.
+No Python, commands, separate exporter or launcher needed. To uninstall, close the game and remove the two files above and VCPRESENCE-NOTICES.txt.
 
-```powershell
-python -B vcpresence.py $snapshot
-```
+## What to expect
 
-## How updates work
+- **Playing as Jason** / Driving - Vice City
+- **Playing as Lucia** / On a mission - Vice Beach
 
-VCPRESENCE checks once a second and sends at most one update every five seconds. The timer starts at the first published status. Active mission titles appear only when supplied and accepted by the text filter. Unknown titles fall back to "On a mission". Pausing, loading and death take priority. Snapshots older than 30 seconds clear the status on the next eligible update.
+The script samples once a second. Discord updates are at least five seconds apart. Missing samples clear the status after about 15 seconds. A single identified active mission can show its title. Ambiguous missions use a generic label. Selected ranges and shops show proximity only. Areas outside the mapped anchors are omitted.
 
-For nearby ranges and vehicle shops, enable precise location and place the pinned [places.json](https://raw.githubusercontent.com/michaelpopi1/GTA-VI-Rich-Presence/d8a27d046817d0ee086226aed7b232cbd3174d13/places.json) beside vcpresence.py before launch. The bridge verifies the file digest and checks proximity at low speed. A nearby shop does not prove that customization is underway. Locations are approximate. Coordinates stay local.
+**Preview build.** The packaged plugin passed startup and shutdown in a test host. Simulated gameplay and Discord reconnect checks passed. Live gameplay and Discord rendering remain unverified.
 
-## Verification
-
-Run `python -B -m unittest test_vcpresence` for offline checks. Live rendering still needs verification with the game and Discord. Check character changes, region boundaries, mission transitions and stale status clearing. Stop with Ctrl+C.
-
-The optional [compatibility preset](compatibility/vcpresence.ini) is separate. Follow its header for the installed filename. It cannot provide live locations.
+ZIP SHA-256 `09712c480bb24393be9c60cc631393acbfa6ff4df36f0841876877b98dc39130`.
