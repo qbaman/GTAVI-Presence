@@ -1,4 +1,4 @@
-# GTAVI-Presence
+# vcpresence
 
 A GTA VI single-player Discord preset for an existing Viscord 0.2.0 installation. The preset keeps elapsed time enabled and removes wallet, bank and stash values from presence templates.
 
@@ -11,6 +11,8 @@ A GTA VI single-player Discord preset for an existing Viscord 0.2.0 installation
 Story Mode is a fixed label. The mission flag indicates whether a mission is active. This preset cannot identify a mission title, current street or driving activity. Display settings do not control what the plugin reads or logs.
 
 ## Try the preset
+
+vcpresence supplies the configuration only. Viscord is a separate third-party plugin. Keep the filename `Viscord.ini` because Viscord 0.2.0 references it directly.
 
 1. Close the game and back up the existing Viscord.ini outside the plugins folder.
 2. Copy only [Viscord.ini](Viscord.ini) beside your existing Viscord.asi. The preset uses the English edition's Discord application ID and artwork key. Keep your own values if you use custom assets.
