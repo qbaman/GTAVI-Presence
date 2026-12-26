@@ -1,5 +1,9 @@
 """VCPRESENCE: reduce game snapshots to two Discord lines."""
+import hashlib
 import json
+import math
+from functools import lru_cache
+from pathlib import Path
 import os
 import re
 import time
@@ -22,6 +26,33 @@ def label(value):
     if re.search(r"unknown|wallet|bank|stash|money|https?|discord|loading|^none$", value, re.I):
         return ""
     return value.strip()
+
+
+@lru_cache(maxsize=1)
+def venues():
+    path = Path(__file__).with_name("places.json")
+    try:
+        with path.open("rb") as stream:
+            raw = stream.read(1048576)
+    except OSError:
+        return ()
+    if hashlib.sha256(raw).hexdigest() != "a6a51bb868955b1396715c78db2cfdd16b9f0d3a48d21a710cd6b1e1aed8c2af":
+        return ()
+    return tuple((name, (x, y, z)) for name, _, x, y, z in json.loads(raw)
+                 if name.endswith(("Shooting Range", "Mod Shop", "Customs", "Auto Shop")))
+
+
+def nearby(live):
+    point = tuple(live.get(axis) for axis in "xyz")
+    speed = live.get("speed_mph")
+    if not all(type(v) in (float, int) and -100000 < v < 100000 for v in point):
+        return ""
+    if type(speed) not in (float, int) or not 0 <= speed <= 2:
+        return ""
+    for name, center in venues():
+        if abs(point[2] - center[2]) <= 4 and math.dist(point, center) <= 18:
+            return "Near " + name
+    return ""
 
 
 def render(store):
@@ -47,7 +78,7 @@ def render(store):
     place = ""
     if cfg.get("show_location", True):
         if cfg.get("show_precise_location", False):
-            place = label(live.get("landmark"))
+            place = nearby(live) or label(live.get("landmark"))
         place = place or label(live.get("region"))
     action = ""
     if live.get("in_mission") is True and cfg.get("show_mission", True):
@@ -68,6 +99,8 @@ def render(store):
             action = "In a shootout"
         elif isinstance(movement, str) and movement in ACTIVITIES:
             action = movement
+            if movement == "Driving" and live.get("speed_mph") == 0:
+                action = "In a vehicle"
     return details, " - ".join(filter(None, (action, place))) or "In game"
 
 
