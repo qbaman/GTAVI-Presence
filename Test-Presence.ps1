@@ -1,4 +1,4 @@
-param([string]$Path = (Join-Path $PSScriptRoot 'Viscord.ini'))
+param([string]$Path = (Join-Path $PSScriptRoot 'compatibility/vcpresence.ini'))
 $ErrorActionPreference = 'Stop'
 $config = @{}
 $section = ''
