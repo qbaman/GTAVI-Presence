@@ -109,7 +109,16 @@ local function sample()
     end
     local place = location(ped, slow)
     action = mission() or action
-    return prefix .. action .. (place ~= "" and (" - " .. place) or "")
+    local called, valid, level = false, false, 0
+    if game.get_wanted_level then
+        called, valid, level = pcall(game.get_wanted_level, ped)
+    end
+    if called and valid and type(level) == "number" and level >= 1 and level <= 6 and level % 1 == 0 then
+        local wanted = "Wanted: " .. tostring(level) .. (level == 1 and " star" or " stars")
+        action = wanted .. " - " .. action
+    end
+    local state = action .. (place ~= "" and (" - " .. place) or "")
+    return prefix .. (#state <= 128 and state or action)
 end
 
 local elapsed = 1
