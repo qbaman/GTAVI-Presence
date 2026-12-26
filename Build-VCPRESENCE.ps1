@@ -3,7 +3,7 @@
 param(
     [Parameter(Mandatory)][string]$Sdk,
     [string]$Zig = 'zig',
-    [string]$Output = (Join-Path $PSScriptRoot 'VCPRESENCE-0.2.0-win64.zip')
+    [string]$Output = (Join-Path $PSScriptRoot 'VCPRESENCE-0.2.1-win64.zip')
 )
 $ErrorActionPreference = 'Stop'
 $header = Join-Path $Sdk 'vise.h'
