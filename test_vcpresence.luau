@@ -32,9 +32,9 @@ local vise = {
     },
     story = {
         is_mission_active = function() return active end,
-        list_missions = function() return {{node=1,title="Sample"}, {node=2,title="Other"}} end,
-        flow_active_count = function() return active and count or 0 end,
-        flow_active_node = function(i) return i+1 end
+        list_missions = function() return {{node=1,title="Sample",chapter=2}, {node=2,title="Other"}, {node=99,title="Background",chapter=1}} end,
+        flow_active_count = function() return active and count+1 or 1 end,
+        flow_active_node = function(i) return i == 0 and 99 or i end
     }
 }
 -- INSERT SCRIPT
@@ -56,7 +56,10 @@ expect("Jason|On foot - Vice City")
 readable,stars,car = true,0,"car"
 expect("Jason|Driving - Vice City")
 hash,active = 0xD058819F,true
-expect("Lucia|Mission: Sample - Vice City")
+expect("Lucia|Chapter 2 - Sample - Vice City")
+stars = 3
+expect("Lucia|Wanted: 3 stars - Chapter 2 - Sample - Vice City")
+stars = 0
 count = 2
 expect("Lucia|On a mission - Vice City")
 active,paused = false,true
