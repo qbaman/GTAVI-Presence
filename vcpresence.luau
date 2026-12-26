@@ -46,9 +46,34 @@ local function query(fn, ...)
 end
 
 local titles = nil
+local baseline, idleSamples = {}, 0
+local function activeNodes(story)
+    if story.flow_refresh and not query(story.flow_refresh) then return nil end
+    local count = query(story.flow_active_count)
+    if not count or count < 0 or count > 2048 then return nil end
+    local nodes = {}
+    local ok = pcall(function()
+        for i = 0, count-1 do
+            local node = story.flow_active_node(i)
+            if not node then error("Missing flow node") end
+            nodes[node] = true
+        end
+    end)
+    if ok then return nodes end
+    return nil
+end
+
 local function mission()
     local story = vise.story
-    if not story or query(story.is_mission_active) ~= true then return nil end
+    if not story then return nil end
+    local active = query(story.is_mission_active)
+    if active == false then
+        if idleSamples % 5 == 0 then baseline = activeNodes(story) or {} end
+        idleSamples += 1
+        return nil
+    end
+    if active ~= true then return nil end
+    idleSamples = 0
     local fallback = "On a mission"
     if not titles then
         local entries = query(story.list_missions)
@@ -61,25 +86,24 @@ local function mission()
                 local hidden = lower:find("bank") or lower:find("money") or lower:find("wallet")
                     or lower:find("stash") or lower:find("http")
                 if not hidden and #t >= 2 and #t <= 64 and t:match("^[%a%d %-'&:,.!?()]+$") then
-                    titles[row.node] = t
+                    local chapter = row.chapter
+                    local known = type(chapter) == "number" and chapter >= 1 and chapter <= 99 and chapter % 1 == 0
+                    titles[row.node] = known and ("Chapter " .. chapter .. " - " .. t) or ("Mission: " .. t)
                 end
             end
         end
     end
-    query(story.flow_refresh)
-    local count = query(story.flow_active_count)
-    if not count or count > 256 then return fallback end
+    local nodes = activeNodes(story)
+    if not nodes then return fallback end
     local current = nil
-    for i = 0, count-1 do
-        local node = query(story.flow_active_node, i)
-        if not node then return fallback end
+    for node in pairs(nodes) do
         local title = titles[node]
-        if title then
+        if title and not baseline[node] then
             if current and title ~= current then return fallback end
             current = title
         end
     end
-    return current and ("Mission: " .. current) or fallback
+    return current or fallback
 end
 
 local function sample()

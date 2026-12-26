@@ -33,7 +33,7 @@ local vise = {
     story = {
         is_mission_active = function() return active end,
         list_missions = function() return {{node=1,title="Sample"}, {node=2,title="Other"}} end,
-        flow_active_count = function() return count end,
+        flow_active_count = function() return active and count or 0 end,
         flow_active_node = function(i) return i+1 end
     }
 }
