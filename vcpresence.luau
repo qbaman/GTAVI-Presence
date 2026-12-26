@@ -57,7 +57,10 @@ local function mission()
         for _, row in ipairs(entries) do
             if row.node and row.node ~= 0 and type(row.title) == "string" then
                 local t = row.title
-                if #t >= 2 and #t <= 64 and t:match("^[%a%d %-'&:,.!?()]+$") then
+                local lower = string.lower(t)
+                local hidden = lower:find("bank") or lower:find("money") or lower:find("wallet")
+                    or lower:find("stash") or lower:find("http")
+                if not hidden and #t >= 2 and #t <= 64 and t:match("^[%a%d %-'&:,.!?()]+$") then
                     titles[row.node] = t
                 end
             end
