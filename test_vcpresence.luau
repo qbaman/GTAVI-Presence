@@ -1,10 +1,12 @@
 -- Run with the production Luau file inserted at the marker.
+local stars, readable = 0, true
 local tick, last, calls = nil, nil, 0
 local hash, speed, active, count = 0x072B3FF4, 45, false, 1
 local x, y, z = -488, 1252, 4
 local paused, dead, loading, car = false, false, false, "car"
 local function require(_)
     return {
+        get_wanted_level = function(ped) assert(ped == "ped") return readable, stars end,
         player_ped = function() return "ped" end,
         current_vehicle = function() return car end,
         get_speed_mph = function() return true, speed end,
@@ -44,6 +46,15 @@ end
 expect("Jason|Driving - Vice City")
 tick(0.1)
 assert(calls == 1)
+car = nil
+for n=1,6 do
+    stars = n
+    expect("Jason|Wanted: " .. n .. (n == 1 and " star" or " stars") .. " - On foot - Vice City")
+end
+readable = false
+expect("Jason|On foot - Vice City")
+readable,stars,car = true,0,"car"
+expect("Jason|Driving - Vice City")
 hash,active = 0xD058819F,true
 expect("Lucia|Mission: Sample - Vice City")
 count = 2
