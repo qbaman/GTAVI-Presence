@@ -78,8 +78,10 @@ def connect():
 def command(lines, start):
     activity = None
     if lines:
-        activity = {"details": lines[0], "state": lines[1], "timestamps": {"start": start},
+        activity = {"details": lines[0], "state": lines[1],
                     "assets": {"large_image": "logo_gta6_discord_1024"}}
+        if lines[2]:
+            activity["timestamps"] = {"start": start}
     return {"cmd": "SET_ACTIVITY", "args": {"pid": os.getpid(), "activity": activity},
             "nonce": str(uuid.uuid4())}
 
@@ -127,7 +129,7 @@ def main():
             lines = sample(args.snapshot)
             if args.preview:
                 if lines != previous:
-                    print(" | ".join(lines) if lines else "Waiting for a fresh game snapshot", flush=True)
+                    print(" | ".join(lines[:2]) if lines else "Waiting for a fresh game snapshot", flush=True)
                     previous = lines
             else:
                 publisher.update(lines, time.monotonic())

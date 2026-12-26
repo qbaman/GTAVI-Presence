@@ -31,17 +31,24 @@ def render(store):
         return None
     if live.get("active") is not True or live.get("demo") or not cfg.get("enabled", True):
         return None
+    if not cfg.get("show_menu_state", True) and any(live.get(k) for k in (
+            "loading", "initial_loading", "switching_char", "paused", "wasted", "busted")):
+        return None
     if any(live.get(k) for k in ("loading", "initial_loading", "switching_char")):
         return "Story Mode", "Loading"
     if live.get("online") is not True:
         return None
     who = live.get("protagonist")
-    details = "Playing as " + who if who in ("Jason", "Lucia") else "Story Mode"
+    details = "Playing as " + who if cfg.get("show_character", True) and who in ("Jason", "Lucia") else "Story Mode"
     for key, text in (("wasted", "Wasted"), ("busted", "Busted"), ("paused", "Paused")):
         if live.get(key):
             return details, text
 
-    place = (label(live.get("landmark")) or label(live.get("region"))) if cfg.get("show_location", True) else ""
+    place = ""
+    if cfg.get("show_location", True):
+        if cfg.get("show_precise_location", False):
+            place = label(live.get("landmark"))
+        place = place or label(live.get("region"))
     action = ""
     if live.get("in_mission") is True and cfg.get("show_mission", True):
         title = label(live.get("active_mission"))
@@ -80,6 +87,7 @@ def sample(path, now=None):
             if isinstance(data.get(key), dict) and "live" in data[key]:
                 data = data[key]
                 break
-        return render(data)
+        lines = render(data)
+        return (*lines, bool(data.get("cfg", {}).get("show_elapsed", True))) if lines else None
     except (OSError, ValueError, RecursionError):
         return None
