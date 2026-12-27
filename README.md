@@ -14,17 +14,20 @@ Target setup: Windows x64, GTA VI build 1.0.2.1, LarpMoreBetter 0.8.1 with the [
 
 1. Close the game and disable any other Discord presence plugin or bridge.
 2. Extract the **download ZIP** into the runner's **bin** folder. Merge the folders so you have `bin/plugins/vcpresence.asi` and `bin/scripts/vcpresence.luau`.
-3. Open Discord desktop with activity sharing enabled and launch the game normally. VCPRESENCE starts with the loader.
+3. Start GTA VI single-player. The presence should appear in Discord.
 
-No Python, commands, separate exporter or launcher needed. To uninstall, close the game and remove the two files above and VCPRESENCE-NOTICES.txt.
+If your runner uses a different folder layout, place the `.asi` in the native plugin folder and the `.luau` in the Luau script folder.
 
 ## What to expect
 
-- **Playing as Jason** / Wanted: 3 stars - On foot - Vice City
-- **Playing as Lucia** / Chapter 2 - Sample - Vice Beach
+Grand Theft Auto VI
+Playing as Jason
+Wanted: 3 stars - On foot - Vice City
 
-The script samples once a second. Discord updates are at least five seconds apart. Missing samples clear the status after about 15 seconds. Wanted stars disappear when the pursuit ends. A single identified active mission shows its title and chapter if available. Sample is a placeholder in this example. Ambiguous missions use a generic label. Selected ranges and shops show proximity only. Areas outside the mapped anchors are omitted.
+The character and wanted line can change to Lucia, Free roam, or another mission or activity. No money, health, coordinates, or account information appears.
 
-**Preview build.** The packaged plugin passed startup and shutdown in a test host. Simulated gameplay and Discord reconnect checks passed. Live gameplay and Discord rendering remain unverified.
+**Preview build.** The packaged plugin passed startup and shutdown in a test host. Simulated gameplay and Discord reconnect checks passed. Live single-player Discord rendering is verified from a screenshot showing Grand Theft Auto VI, Playing as Jason, Wanted: 3 stars - On foot - Vice City.
 
-ZIP SHA-256 `13d33d038e783c27de124a0ced0b29d87f2d3b799d6f9e6f29e1aa37255e01b5`.
+## Privacy and safety
+
+The mod does not read your wallet, send telemetry, or contact a private server. It talks to Discord on your computer to publish the presence. Single-player only; do not use it in GTA Online or another multiplayer service.
