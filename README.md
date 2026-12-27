@@ -14,20 +14,17 @@ Target setup: Windows x64, GTA VI build 1.0.2.1, LarpMoreBetter 0.8.1 with the [
 
 1. Close the game and disable any other Discord presence plugin or bridge.
 2. Extract the **download ZIP** into the runner's **bin** folder. Merge the folders so you have `bin/plugins/vcpresence.asi` and `bin/scripts/vcpresence.luau`.
-3. Start GTA VI single-player. The presence should appear in Discord.
+3. Open Discord desktop with activity sharing enabled and launch the game normally. VCPRESENCE starts with the loader.
 
-If your runner uses a different folder layout, place the `.asi` in the native plugin folder and the `.luau` in the Luau script folder.
+No Python, commands, separate exporter or launcher needed. To uninstall, close the game and remove the two files above.
 
 ## What to expect
 
-Grand Theft Auto VI
-Playing as Jason
-Wanted: 3 stars - On foot - Vice City
+- **Playing as Jason** / Wanted: 3 stars - On foot - Vice City
+- **Playing as Lucia** / Chapter 2 - Sample - Vice Beach
 
-The character and wanted line can change to Lucia, Free roam, or another mission or activity. No money, health, coordinates, or account information appears.
+The script samples once a second. Discord updates at least five seconds apart. Missing samples clear after 90 seconds; an activity label needs fresh evidence.
 
 **Preview build.** The packaged plugin passed startup and shutdown in a test host. Simulated gameplay and Discord reconnect checks passed. Live single-player Discord rendering is verified from a screenshot showing Grand Theft Auto VI, Playing as Jason, Wanted: 3 stars - On foot - Vice City.
 
-## Privacy and safety
-
-The mod does not read your wallet, send telemetry, or contact a private server. It talks to Discord on your computer to publish the presence. Single-player only; do not use it in GTA Online or another multiplayer service.
+ZIP SHA-256: `13d33d038e783c27de124a0ced0b29d87f2d3b799d6f9e6f29e1aa37255e01b5`.
